@@ -2,6 +2,8 @@
 
 A work-centric multi-agent orchestration app built on [stablyai/orca](https://github.com/stablyai/orca). It groups the repositories, documents and schedule of one piece of work into a single unit called a **Work**, and gives that Work a PM agent that delegates to sub-agents and collects their reports.
 
+> **한국어 요약** — 여러 AI 코딩 에이전트를 병렬로 실행하는 오픈소스 [Orca](https://github.com/stablyai/orca)를 기반으로, 여러 저장소·문서·일정을 하나의 "업무(Work)"로 묶고 PM 에이전트가 하위 에이전트에게 작업을 나눠 맡기고 보고받도록 확장한 프로젝트입니다. 에이전트 간 메시지의 전달 확인과 제한적 재전달, 메일·메신저 요청 수집(샘플 커넥터 포함), 에이전트를 유지한 채 앱 재시작, 실패 시 롤백되는 빌드 교체 등을 추가했습니다. 2026년 8월부터 작성자가 실제 업무에 매일 사용하며 개선해 온 비공개 포크를, 회사·고객 정보를 제거하고 새 이력으로 공개한 버전입니다.
+
 ## Built on
 
 [Orca](https://github.com/stablyai/orca) is a desktop app that runs several AI coding agents in parallel, each in its own git worktree. This repository is a fork of it. The terminals, worktrees, editor, source control and base agent messaging come from upstream; this fork adds a Work layer on top. See [NOTICE](NOTICE) for the exact base commit.
@@ -82,9 +84,13 @@ orca intake accept --id "<candidateId>"
 
 The base folder is where accepted Works get their document folders. Sends through the sample connector are simulated and reach nobody.
 
+## Project history
+
+This repository is a cleaned snapshot of a private fork that the author has used for daily work since August 2026. Between August and December 2026 the fork grew by about 340 commits (excluding merges) across about 90 merged pull requests, with a large share of the added code in tests. Company-specific connectors, names and data were replaced with fictional samples before publishing, so the history here starts fresh.
+
 ## How AI coding tools were used
 
-The author designed and directed this work. AI coding agents such as Claude Code implemented and tested much of it, and the author reviewed the results.
+The author set the direction, split the work into pull-request-sized tasks, and made the design decisions, such as how message delivery is confirmed and when not to retry. AI coding agents such as Claude Code wrote and tested much of the implementation, often running in parallel inside this app itself, and every change was reviewed and merged by the author.
 
 ## License
 
