@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "contractVersion": 1,
+  "key": "room:5678",
+  "kind": "group",
+  "cmid": 1792030000000,
+  "dryRun": true,
+  "sentText": "배포는 오늘 18시에 진행합니다.\n\n[AI 작성]",
+  "chars": 29,
+  "portal": null
+}

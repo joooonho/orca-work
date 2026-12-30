@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "contractVersion": 1,
+  "error": {
+    "kind": "network",
+    "message": "응답을 받지 못했습니다: operation timed out"
+  },
+  "delivered": "unknown",
+  "portal": null
+}

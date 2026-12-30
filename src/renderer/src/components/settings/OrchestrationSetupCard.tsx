@@ -1,0 +1,61 @@
+import type { JSX } from 'react'
+import {
+  AGENT_SKILL_CLI_PREREQUISITE_NOTICE,
+  ensureOrcaCliAvailableForAgentSkillTerminal
+} from '@/lib/agent-skill-cli-prerequisite'
+import { ORCHESTRATION_SKILL_NAME } from '@/lib/agent-feature-install-commands'
+import type { InstalledAgentSkillState } from '@/hooks/useInstalledAgentSkills'
+import { useActiveProjectSkillRuntime } from '@/hooks/useActiveProjectSkillRuntime'
+import { AgentSkillSetupPanel } from './AgentSkillSetupPanel'
+import { getWslCliDistroRequest } from './CliSkillRuntimeSetup'
+import { useAppStore } from '@/store'
+import { translate } from '@/i18n/i18n'
+
+export function OrchestrationSetupCard(props: {
+  compact?: boolean
+  skill: InstalledAgentSkillState
+}): JSX.Element {
+  const { compact, skill } = props
+  const activeSkillRuntime = useActiveProjectSkillRuntime()
+
+  const setupPanel = (
+    <AgentSkillSetupPanel
+      className={compact ? 'w-full max-w-[520px]' : undefined}
+      title={translate(
+        'auto.components.settings.OrchestrationSetupCard.2777ff0fdc',
+        'Orchestration skill'
+      )}
+      description={translate(
+        'auto.components.settings.OrchestrationSetupCard.e7d2a5146c',
+        'Enables agents to hand off context and coordinate work through Orca.'
+      )}
+      skillNames={[ORCHESTRATION_SKILL_NAME]}
+      runtime={activeSkillRuntime.agentRuntime?.runtime}
+      installed={skill.installed}
+      loading={skill.loading}
+      error={activeSkillRuntime.installDisabledReason ?? skill.error}
+      installDisabled={Boolean(activeSkillRuntime.installDisabledReason)}
+      preInstallNotice={AGENT_SKILL_CLI_PREREQUISITE_NOTICE}
+      getPrerequisiteStatus={() =>
+        activeSkillRuntime.agentRuntime?.runtime === 'wsl'
+          ? window.api.cli.getWslInstallStatus(
+              getWslCliDistroRequest(activeSkillRuntime.agentRuntime)
+            )
+          : window.api.cli.getInstallStatus()
+      }
+      onBeforeInstall={async () => {
+        useAppStore.getState().recordFeatureInteraction('agent-orchestration-setup')
+        await ensureOrcaCliAvailableForAgentSkillTerminal()
+      }}
+      onRecheck={skill.refresh}
+      freshnessSkillName={
+        activeSkillRuntime.agentRuntime?.runtime === 'wsl' ? undefined : ORCHESTRATION_SKILL_NAME
+      }
+    />
+  )
+
+  if (compact) {
+    return <div className="flex min-h-24 flex-1 items-center justify-center">{setupPanel}</div>
+  }
+  return <div className="flex">{setupPanel}</div>
+}

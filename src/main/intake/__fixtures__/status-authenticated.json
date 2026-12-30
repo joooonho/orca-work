@@ -1,0 +1,10 @@
+{
+  "contractVersion": 1,
+  "state": "authenticated",
+  "account": "someone",
+  "sessionRestored": false,
+  "sources": [
+    { "source": "messenger", "newCount": 3, "unit": "rooms" },
+    { "source": "mail", "enabled": true, "newCount": 2, "unit": "mails" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "contractVersion": 1,
+  "error": {
+    "kind": "server",
+    "message": "포털이 502 로 응답했습니다"
+  },
+  "delivered": "unknown",
+  "portal": {
+    "status": 502,
+    "body": "<html><head><title>502 Bad Gateway</title></head><body><center><h1>502 Bad Gateway</h1></center></body></html>",
+    "bodyTruncated": true
+  }
+}

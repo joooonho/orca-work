@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "contractVersion": 1,
+  "error": {
+    "kind": "server",
+    "message": "포털이 code E1001 로 거절했습니다"
+  },
+  "delivered": "no",
+  "portal": {
+    "status": 200,
+    "code": "E1001",
+    "body": {
+      "code": "E1001",
+      "message": "대화방에 참여하지 않은 사용자입니다"
+    }
+  }
+}

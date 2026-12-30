@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "contractVersion": 1,
+  "error": {
+    "kind": "too-long",
+    "message": "본문이 4000자를 넘습니다 (4120자)"
+  },
+  "delivered": "no",
+  "portal": null,
+  "limit": 4000
+}

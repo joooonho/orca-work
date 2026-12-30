@@ -1,0 +1,255 @@
+{
+  "_comment": "Claude Code 2.1.352 hook stdin payloads captured with a dump-only --settings hook (PR-2 S-1, 2026-12-18). Paths are anonymized. Esc or a denied permission prompt sends no Stop at all; the transcript gets a tool_result with is_error instead.",
+  "stopFailureModelNotFound": {
+    "session_id": "ebab7125-fef9-446f-8e08-0eef3f7acd42",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "337ac295-9329-4ce1-ab6e-b7de2e5416d3",
+    "effort": {
+      "level": "high"
+    },
+    "model": "nonexistent-model-xyz-1",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "StopFailure",
+    "error": "model_not_found",
+    "last_assistant_message": "There's an issue with the selected model (nonexistent-model-xyz-1). It may not exist or you may not have access to it. Run /model to pick a different model."
+  },
+  "userPromptSubmit": {
+    "session_id": "ebab7125-fef9-446f-8e08-0eef3f7acd42",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "d9602235-ad7b-4337-ad3c-4e8fdc5ca59b",
+    "permission_mode": "bypassPermissions",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "Reply with just the word pong."
+  },
+  "stop": {
+    "session_id": "ebab7125-fef9-446f-8e08-0eef3f7acd42",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "d9602235-ad7b-4337-ad3c-4e8fdc5ca59b",
+    "permission_mode": "bypassPermissions",
+    "effort": {
+      "level": "medium"
+    },
+    "model": "claude-haiku-5-5",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "Stop",
+    "stop_hook_active": false,
+    "last_assistant_message": "pong",
+    "background_tasks": [],
+    "session_crons": []
+  },
+  "stopWithBackgroundTask": {
+    "session_id": "ebab7125-fef9-446f-8e08-0eef3f7acd42",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "8c7ad845-d5f8-40a2-a8e6-4347c30b8991",
+    "permission_mode": "bypassPermissions",
+    "effort": {
+      "level": "medium"
+    },
+    "model": "claude-haiku-5-5",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "Stop",
+    "stop_hook_active": false,
+    "last_assistant_message": "The `sleep 45` is running in the background (ID b4hsou504), and I'm ending my turn now without waiting on it.",
+    "background_tasks": [
+      {
+        "id": "b4hsou504",
+        "type": "shell",
+        "status": "running",
+        "description": "Sleep 45 seconds in background",
+        "command": "sleep 45"
+      }
+    ],
+    "session_crons": []
+  },
+  "userPromptSubmitTaskNotification": {
+    "session_id": "ebab7125-fef9-446f-8e08-0eef3f7acd42",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "2ef9f39c-cf81-4165-9f49-93062afa96ed",
+    "permission_mode": "bypassPermissions",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "<task-notification>\n<task-id>b4hsou504</task-id>\n<tool-use-id>toolu_01VE6BouUx3ngzSauvizdGdE</tool-use-id>\n<output-file>/tmp/claude/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42/tasks/b4hsou504.output</output-file>\n<status>completed</status>\n<summary>Background command \"Sleep 45 seconds in background\" completed (exit code 0)</summary>\n</task-notification>"
+  },
+  "subagentStopAfterStop": {
+    "session_id": "ebab7125-fef9-446f-8e08-0eef3f7acd42",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "f3bf0163-52be-449d-ad4e-06f07f28aafc",
+    "permission_mode": "bypassPermissions",
+    "agent_id": "a6ebf632f30e09edd",
+    "agent_type": "",
+    "effort": {
+      "level": "medium"
+    },
+    "model": "claude-haiku-5-5",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_transcript_path": "/Users/me/.claude/projects/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42/subagents/agent-a6ebf632f30e09edd.jsonl",
+    "background_tasks": [],
+    "session_crons": []
+  },
+  "preToolUseAskUserQuestion": {
+    "session_id": "ebab7125-fef9-446f-8e08-0eef3f7acd42",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "f3bf0163-52be-449d-ad4e-06f07f28aafc",
+    "permission_mode": "bypassPermissions",
+    "effort": {
+      "level": "medium"
+    },
+    "model": "claude-haiku-5-5",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "PreToolUse",
+    "tool_name": "AskUserQuestion",
+    "tool_input": {
+      "questions": [
+        {
+          "question": "Do you prefer tea or coffee?",
+          "header": "Drink",
+          "options": [
+            {
+              "label": "Tea",
+              "description": "You prefer tea."
+            },
+            {
+              "label": "Coffee",
+              "description": "You prefer coffee."
+            }
+          ],
+          "multiSelect": false
+        }
+      ]
+    },
+    "tool_use_id": "toolu_01GHfhjnTuPAtmrZE1ZuSSjZ"
+  },
+  "permissionRequestAskUserQuestion": {
+    "session_id": "ebab7125-fef9-446f-8e08-0eef3f7acd42",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ebab7125-fef9-446f-8e08-0eef3f7acd42.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "f3bf0163-52be-449d-ad4e-06f07f28aafc",
+    "permission_mode": "bypassPermissions",
+    "effort": {
+      "level": "medium"
+    },
+    "model": "claude-haiku-5-5",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "PermissionRequest",
+    "tool_name": "AskUserQuestion",
+    "tool_input": {
+      "questions": [
+        {
+          "question": "Do you prefer tea or coffee?",
+          "header": "Drink",
+          "options": [
+            {
+              "label": "Tea",
+              "description": "You prefer tea."
+            },
+            {
+              "label": "Coffee",
+              "description": "You prefer coffee."
+            }
+          ],
+          "multiSelect": false
+        }
+      ]
+    }
+  },
+  "preToolUseBash": {
+    "session_id": "b50bb3d2-fdf7-42b9-a11c-766dd1bf0514",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/b50bb3d2-fdf7-42b9-a11c-766dd1bf0514.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "5f3aab92-96fd-4346-a7b1-34c210fb7e73",
+    "permission_mode": "default",
+    "effort": {
+      "level": "medium"
+    },
+    "model": "claude-haiku-5-5",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "touch denied-file.txt",
+      "description": "Create empty file denied-file.txt"
+    },
+    "tool_use_id": "toolu_01D8J93D1Tgjq8bwqYobGsYM"
+  },
+  "permissionRequestBash": {
+    "session_id": "b50bb3d2-fdf7-42b9-a11c-766dd1bf0514",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/b50bb3d2-fdf7-42b9-a11c-766dd1bf0514.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "5f3aab92-96fd-4346-a7b1-34c210fb7e73",
+    "permission_mode": "default",
+    "effort": {
+      "level": "medium"
+    },
+    "model": "claude-haiku-5-5",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "PermissionRequest",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "touch denied-file.txt",
+      "description": "Create empty file denied-file.txt"
+    },
+    "permission_suggestions": [
+      {
+        "type": "addDirectories",
+        "directories": ["/tmp/proj"],
+        "destination": "session"
+      },
+      {
+        "type": "setMode",
+        "mode": "acceptEdits",
+        "destination": "session"
+      }
+    ]
+  },
+  "notificationPermissionPrompt": {
+    "session_id": "b50bb3d2-fdf7-42b9-a11c-766dd1bf0514",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/b50bb3d2-fdf7-42b9-a11c-766dd1bf0514.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "5f3aab92-96fd-4346-a7b1-34c210fb7e73",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission",
+    "notification_type": "permission_prompt"
+  },
+  "sessionStartPrintMode": {
+    "session_id": "e6e3a8d5-f2aa-491a-853e-46a82ae823b5",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/e6e3a8d5-f2aa-491a-853e-46a82ae823b5.jsonl",
+    "cwd": "/tmp/proj",
+    "hook_event_name": "SessionStart",
+    "source": "startup"
+  }
+}

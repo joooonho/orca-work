@@ -1,0 +1,113 @@
+{
+  "_comment": "Claude Code 2.1.352 PermissionRequest hold behaviour (PR-5 S-2, 2026-12-18), probed with a --settings hook that sleeps then prints a decision. Paths anonymized. The prompt shows at once beside the held hook; the first answer wins. A human Yes leaves the hook running and ignores its late output; No or Esc sends the hook SIGTERM; the hook timeout (130s) sends SIGTERM and the prompt stays (no auto-deny seen past 150s). A hook that exits 0 without output leaves the normal prompt. Bypass mode sent PermissionRequest only for AskUserQuestion.",
+  "permissionRequestBashManual": {
+    "session_id": "ce43e258-e9e1-4425-ab37-81c824d6d730",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ce43e258-e9e1-4425-ab37-81c824d6d730.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "5d0fad1f-1b46-46fb-b8d5-84abc7e12ccd",
+    "permission_mode": "default",
+    "effort": {
+      "level": "medium"
+    },
+    "model": "claude-haiku-5-5",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "PermissionRequest",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "touch a1.txt",
+      "description": "Create empty file a1.txt"
+    },
+    "permission_suggestions": [
+      {
+        "type": "addDirectories",
+        "directories": ["/tmp/proj"],
+        "destination": "session"
+      },
+      {
+        "type": "setMode",
+        "mode": "acceptEdits",
+        "destination": "session"
+      }
+    ]
+  },
+  "permissionRequestAskUserQuestionBypass": {
+    "session_id": "ce43e258-e9e1-4425-ab37-81c824d6d730",
+    "transcript_path": "/Users/me/.claude/projects/-tmp-proj/ce43e258-e9e1-4425-ab37-81c824d6d730.jsonl",
+    "cwd": "/tmp/proj",
+    "scratchpad_dir": "/tmp/scratchpad",
+    "prompt_id": "2cfe2518-f6b6-49f3-9d04-3c1e10a5a122",
+    "permission_mode": "default",
+    "effort": {
+      "level": "medium"
+    },
+    "model": "claude-haiku-5-5",
+    "context_window": {
+      "context_window_size": 1000000
+    },
+    "hook_event_name": "PermissionRequest",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "touch i1.txt",
+      "description": "Create empty file i1.txt"
+    },
+    "permission_suggestions": [
+      {
+        "type": "addDirectories",
+        "directories": ["/tmp/proj"],
+        "destination": "session"
+      },
+      {
+        "type": "setMode",
+        "mode": "acceptEdits",
+        "destination": "session"
+      }
+    ]
+  },
+  "hookOutputAllow": {
+    "hookSpecificOutput": {
+      "hookEventName": "PermissionRequest",
+      "decision": {
+        "behavior": "allow"
+      }
+    }
+  },
+  "hookOutputDeny": {
+    "hookSpecificOutput": {
+      "hookEventName": "PermissionRequest",
+      "decision": {
+        "behavior": "deny",
+        "message": "PROBE-DENY: use a different file name"
+      }
+    }
+  },
+  "transcriptHookDecisionAllow": {
+    "type": "hook_permission_decision",
+    "decision": "allow",
+    "toolUseID": "toolu_01HJGYGtUU5avGAgmLih8sUG",
+    "hookEvent": "PermissionRequest"
+  },
+  "transcriptHookDecisionDeny": {
+    "type": "hook_permission_decision",
+    "decision": "deny",
+    "toolUseID": "toolu_01NH4mBL1qg7SZZoB1xZNYPi",
+    "hookEvent": "PermissionRequest"
+  },
+  "transcriptToolResultHookDeny": {
+    "type": "tool_result",
+    "is_error": true,
+    "content": "PROBE-DENY: use a different file name"
+  },
+  "timings": {
+    "promptShownAfterHookStartSeconds": "<=2",
+    "allowAppliedAfterHoldSeconds": [20.2, 121.2],
+    "denyAppliedAfterHoldSeconds": 11.0,
+    "humanYesHookKilled": false,
+    "humanNoHookSigtermAfterKeySeconds": 0.7,
+    "humanEscHookSigtermAfterKeySeconds": 0.7,
+    "hookTimeout130SigtermAtSeconds": 129.8,
+    "promptStillShownAtSeconds": 154
+  }
+}

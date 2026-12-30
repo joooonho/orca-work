@@ -1,0 +1,123 @@
+{
+  "contractVersion": 1,
+  "round": "2026-09-28T13:02:00+09:00",
+  "read": {
+    "rooms": 3,
+    "mails": 2
+  },
+  "deferred": {
+    "rooms": 1,
+    "mails": 4,
+    "budgetReached": true
+  },
+  "candidates": [
+    {
+      "id": "messenger:direct-2291:88213-88215",
+      "kind": "work",
+      "title": "샘플 결제 포털 SSL 인증서 교체",
+      "due": {
+        "date": "2026-10-07",
+        "phrase": "다음 주 수요일까지"
+      },
+      "origin": {
+        "source": "messenger",
+        "roomRef": "direct-2291",
+        "roomLabel": "김민수",
+        "roomKind": "direct",
+        "sender": "김민수",
+        "at": "2026-09-28T11:40:00+09:00",
+        "refs": ["88213", "88215"],
+        "excerpt": "샘플 결제 포털 인증서가 10/2에 만료됩니다.\n다음 주 수요일까지 교체 부탁드려요"
+      },
+      "confidence": "high",
+      "relatedIds": ["messenger:direct-2291:88213-88215#item0"]
+    },
+    {
+      "id": "messenger:direct-2291:88213-88215#item0",
+      "kind": "item",
+      "title": "샘플 결제 포털 인증서 만료",
+      "due": {
+        "date": "2026-10-02",
+        "time": "09:00",
+        "phrase": "10/2"
+      },
+      "origin": {
+        "source": "messenger",
+        "roomRef": "direct-2291",
+        "roomLabel": "김민수",
+        "roomKind": "direct",
+        "sender": "김민수",
+        "at": "2026-09-28T11:40:00+09:00",
+        "refs": ["88213", "88215"],
+        "excerpt": "샘플 결제 포털 인증서가 10/2에 만료됩니다."
+      },
+      "confidence": "medium",
+      "relatedIds": ["messenger:direct-2291:88213-88215"]
+    },
+    {
+      "id": "mail:mailbox-Inbox:31894#item0",
+      "kind": "item",
+      "title": "정기 점검 결과 회신",
+      "origin": {
+        "source": "mail",
+        "roomRef": "mailbox-Inbox",
+        "roomLabel": "받은메일함",
+        "roomKind": "mailbox",
+        "sender": "운영팀",
+        "refs": ["31894"],
+        "excerpt": "[점검] 9월 정기 점검 결과 회신 요청"
+      },
+      "confidence": "low",
+      "dueRejected": {
+        "phrase": "이번 달 중",
+        "reason": "not-a-date"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "messenger:group-12:90001#excluded",
+      "reason": "ack-only",
+      "origin": {
+        "source": "messenger",
+        "roomRef": "group-12",
+        "roomLabel": "서비스 알림방",
+        "roomKind": "group",
+        "sender": "이서연",
+        "at": "2026-09-28T12:01:00+09:00",
+        "refs": ["90001"],
+        "excerpt": "네 확인했습니다"
+      }
+    },
+    {
+      "reason": "excluded-room",
+      "origin": {
+        "source": "messenger",
+        "roomRef": "group-77",
+        "roomLabel": "릴리스 공지방",
+        "roomKind": "group",
+        "sender": "",
+        "refs": [],
+        "excerpt": ""
+      }
+    }
+  ],
+  "errors": [
+    {
+      "source": "messenger",
+      "roomRef": "group-40",
+      "roomLabel": "플랫폼 운영방",
+      "kind": "server",
+      "message": "history request returned 500"
+    }
+  ],
+  "cursor": "c1.eyJtIjp7IjIyOTEiOjg4MjE1fSwiZSI6eyJJbmJveCI6MzE4OTR9fQ",
+  "usage": {
+    "costUsd": 0.021,
+    "durationMs": 38110,
+    "llmCalls": 3,
+    "llmFailures": 1,
+    "maxCallUsd": 0.1,
+    "maxRoundUsd": 0.3
+  }
+}

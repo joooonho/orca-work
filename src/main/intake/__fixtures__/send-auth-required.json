@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "contractVersion": 1,
+  "error": {
+    "kind": "auth-required",
+    "message": "세션이 만료되었습니다"
+  },
+  "delivered": "no",
+  "portal": null
+}

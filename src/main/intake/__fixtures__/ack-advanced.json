@@ -1,0 +1,5 @@
+{
+  "acked": true,
+  "advanced": [{ "source": "messenger", "key": "2291", "from": null, "to": 88215 }],
+  "watermark": "/tmp/portal-connector/watermark.json"
+}

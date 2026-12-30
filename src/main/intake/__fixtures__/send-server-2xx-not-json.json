@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "contractVersion": 1,
+  "error": {
+    "kind": "server",
+    "message": "포털이 200 으로 응답했지만 본문이 JSON 이 아닙니다"
+  },
+  "delivered": "unknown",
+  "portal": {
+    "status": 200,
+    "body": "<html><body>잠시 후 다시 시도해 주세요</body></html>",
+    "bodyTruncated": true
+  }
+}
