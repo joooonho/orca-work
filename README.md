@@ -1,69 +1,69 @@
 # Orca Work
 
-A work-centric multi-agent orchestration app built on [stablyai/orca](https://github.com/stablyai/orca). It groups the repositories, documents and schedule of one piece of work into a single unit called a **Work**, and gives that Work a PM agent that delegates to sub-agents and collects their reports.
+[stablyai/orca](https://github.com/stablyai/orca)를 기반으로 만든, 업무 중심의 멀티 에이전트 오케스트레이션 앱입니다. 하나의 업무에 필요한 저장소, 문서, 일정을 **Work(업무)** 라는 단위로 묶고, 각 Work에 PM 에이전트를 두어 하위 에이전트에게 작업을 나눠 맡기고 보고를 받도록 했습니다.
 
-> **한국어 요약** — 여러 AI 코딩 에이전트를 병렬로 실행하는 오픈소스 [Orca](https://github.com/stablyai/orca)를 기반으로, 여러 저장소·문서·일정을 하나의 "업무(Work)"로 묶고 PM 에이전트가 하위 에이전트에게 작업을 나눠 맡기고 보고받도록 확장한 프로젝트입니다. 에이전트 간 메시지의 전달 확인과 제한적 재전달, 메일·메신저 요청 수집(샘플 커넥터 포함), 에이전트를 유지한 채 앱 재시작, 실패 시 롤백되는 빌드 교체 등을 추가했습니다. 2026년 8월부터 작성자가 실제 업무에 매일 사용하며 개선해 온 비공개 포크를, 회사·고객 정보를 제거하고 새 이력으로 공개한 버전입니다.
+2026년 8월부터 작성자가 실제 업무에 매일 사용하며 개선해 온 비공개 포크에서 회사·고객 정보를 제거하고, 새 이력으로 공개한 버전입니다.
 
-## Built on
+## 기반 프로젝트
 
-[Orca](https://github.com/stablyai/orca) is a desktop app that runs several AI coding agents in parallel, each in its own git worktree. This repository is a fork of it. The terminals, worktrees, editor, source control and base agent messaging come from upstream; this fork adds a Work layer on top. See [NOTICE](NOTICE) for the exact base commit.
+[Orca](https://github.com/stablyai/orca)는 여러 AI 코딩 에이전트를 각자의 git worktree에서 병렬로 실행하는 데스크톱 앱입니다. 이 저장소는 Orca의 포크입니다. 터미널, worktree, 편집기, 소스 관리, 기본 에이전트 메시징은 원본에서 온 것이고, 이 포크는 그 위에 Work 계층을 더했습니다. 기준이 된 원본 커밋은 [NOTICE](NOTICE)에 적어 두었습니다.
 
-## Why
+## 만든 이유
 
-Running many agents at once is easy to start and hard to coordinate. A real task often spans several repositories, a folder of notes, a deadline, and a request that arrived by mail or chat. When each agent only sees its own worktree, a person ends up carrying context between them.
+여러 에이전트를 동시에 띄우는 것은 쉽지만, 이들을 조율하는 것은 어렵습니다. 실제 업무는 여러 저장소, 메모 폴더, 마감일, 메일이나 메신저로 들어온 요청에 걸쳐 있는 경우가 많습니다. 에이전트마다 자기 worktree만 보고 있으면, 결국 사람이 에이전트 사이에서 맥락을 옮겨 줘야 합니다.
 
-This fork makes the piece of work the main unit. One agent holds the overall picture, the others work in their own worktrees, and messages between them are tracked until they arrive.
+이 포크는 업무 자체를 기본 단위로 삼습니다. 한 에이전트가 전체 그림을 잡고, 나머지 에이전트는 각자의 worktree에서 일하며, 에이전트 사이의 메시지는 도착할 때까지 추적됩니다.
 
-## What was added
+## 추가한 기능
 
-- **Work unit.** A Work bundles member worktrees from one or more repositories, document folders, a start and due date, and dated schedule items. It appears in the sidebar, on a status board and on a calendar, and is available from the CLI (`orca work`, `orca schedule`).
-- **PM agent.** Creating a Work can write a PM guide into its document folder, so an agent session started there acts as the PM. The PM hands tasks to sub-agents with `orca orchestration worker-start` and receives their reports as messages. Orca also reports to the PM when a dispatched worker stops on an error, exits, or finishes without reporting.
-- **Message delivery through Claude hooks.** A busy Claude agent receives messages between tool calls, an idle one is woken, and a hibernated one is resumed with them. Orca confirms delivery and redelivers a limited number of times. Where the hooks are not available, such as SSH, WSL and Windows hosts, Orca may type messages into the terminal once the agent is idle.
-- **Mail and messenger intake.** An external connector program supplies messages as JSON. Orca lists the candidates for review, and you accept each one as a new Work, a schedule item, or an attachment to an existing Work. A sample connector with fictional data is included.
-- **Restart without stopping agents.** With `pnpm work:start`, stopping the app leaves the terminal daemon and its agents running, and the next start reattaches to them.
-- **Build swap with rollback.** `pnpm work:prebuild` builds the next version while the app is running. The next start swaps it in, and puts the previous build back if the swap fails.
-- **Agent World.** An experimental 3D office view that shows Works as floors and agents as workers, with their live status and messages.
+- **Work 단위.** 하나의 Work에 여러 저장소의 worktree, 문서 폴더, 시작일과 마감일, 날짜별 일정을 묶습니다. 사이드바, 상태 보드, 캘린더에서 볼 수 있고 CLI(`orca work`, `orca schedule`)로도 다룰 수 있습니다.
+- **PM 에이전트.** Work를 만들 때 문서 폴더에 PM 가이드를 쓸 수 있어서, 그 폴더에서 시작한 에이전트 세션이 PM 역할을 합니다. PM은 `orca orchestration worker-start`로 하위 에이전트에게 작업을 맡기고, 보고를 메시지로 받습니다. 맡긴 하위 에이전트가 오류로 멈추거나, 종료되거나, 보고 없이 끝나면 Orca가 PM에게 알립니다.
+- **Claude 훅을 통한 메시지 전달.** 작업 중인 Claude 에이전트는 도구 호출 사이에 메시지를 받고, 대기 중인 에이전트는 깨워서, 휴면 중인 에이전트는 재개하면서 메시지를 전달합니다. Orca는 전달 여부를 확인하고 제한된 횟수만큼 다시 전달합니다. SSH, WSL, Windows처럼 훅을 쓸 수 없는 환경에서는 에이전트가 대기 상태일 때 터미널에 메시지를 입력할 수 있습니다.
+- **메일·메신저 요청 수집.** 외부 커넥터 프로그램이 메시지를 JSON으로 넘겨주면, Orca가 후보 목록을 보여 주고 사용자는 각 후보를 새 Work, 일정, 또는 기존 Work의 첨부로 등록합니다. 가상 데이터로 동작하는 샘플 커넥터가 포함되어 있습니다.
+- **에이전트를 유지한 채 재시작.** `pnpm work:start`로 실행하면 앱을 꺼도 터미널 데몬과 에이전트가 계속 동작하고, 다음에 앱을 켤 때 다시 연결됩니다.
+- **롤백되는 빌드 교체.** `pnpm work:prebuild`는 앱이 실행 중인 동안 다음 버전을 빌드합니다. 다음 실행 때 새 빌드로 교체하고, 교체에 실패하면 이전 빌드로 되돌립니다.
+- **Agent World.** Work를 층으로, 에이전트를 직원으로 보여 주며 실시간 상태와 메시지를 표시하는 실험적인 3D 사무실 화면입니다.
 
-## Design notes
+## 설계 메모
 
-**Between agents: confirm, then redeliver a limited number of times.** A hook reply can be lost, so handing a message over does not count as delivery. Orca looks for the message ID in the receiving session's transcript or submitted prompt, or for the agent having read the message itself. Without that evidence the message returns to the queue. After four attempts Orca stops, keeps the message, and shows that it is being held. A redelivered message is marked as possibly already seen, so the agent does not act on it twice. If no transcript can be read, a hook-delivered message is marked delivered, because resending it forever would cost more than a rare loss.
+**에이전트 사이: 전달을 확인하고, 제한된 횟수만 다시 보냅니다.** 훅 응답은 유실될 수 있으므로, 메시지를 넘겨준 것만으로는 전달된 것으로 보지 않습니다. Orca는 받는 세션의 대화 기록이나 제출된 프롬프트에서 메시지 ID를 찾거나, 에이전트가 직접 메시지를 읽었는지 확인합니다. 그런 근거가 없으면 메시지는 다시 대기열로 돌아갑니다. 네 번 시도한 뒤에는 재전달을 멈추고, 메시지를 보관한 채 보류 중이라고 표시합니다. 다시 전달된 메시지에는 이미 봤을 수 있다는 표시가 붙어서, 에이전트가 같은 지시를 두 번 처리하지 않습니다. 대화 기록을 읽을 수 없는 경우에는 훅으로 넘긴 메시지를 전달된 것으로 처리합니다. 드물게 유실되는 것보다 끝없이 다시 보내는 비용이 더 크기 때문입니다.
 
-**To people: never retry automatically.** Messages sent to a messenger room get one real send attempt. If the result is unknown, Orca records it as unknown and leaves the check to you, because a duplicate message to a person is worse than a visible failure. Unless direct sending is allowed for a room, a message waits as a draft for your review.
+**사람에게: 자동으로 다시 보내지 않습니다.** 메신저 방으로 보내는 메시지는 실제 발송을 한 번만 시도합니다. 결과를 알 수 없으면 "알 수 없음"으로 기록하고 확인은 사용자에게 맡깁니다. 사람에게 같은 메시지가 두 번 가는 것이 실패가 눈에 보이는 것보다 나쁘기 때문입니다. 직접 발송을 허용한 방이 아니면, 메시지는 초안으로 남아 사용자의 검토를 기다립니다.
 
-**Performance and memory.** Some of the fixes made along the way:
+**성능과 메모리.** 개발하면서 고친 것들 중 일부입니다.
 
-- React development builds record a performance entry for every render and never clear them. The app now trims that buffer periodically; it had reached 1.8 million entries in a 2.6 GB renderer.
-- Recently hidden terminals keep their WebGL contexts for fast switching, up to a cap of six, with the least recently hidden released first.
-- Saved terminal scrollback is read asynchronously before a terminal mounts, instead of blocking the renderer.
-- Local worktree scans run in a limited number of slots, and scans that someone is waiting for go first.
+- React 개발 빌드는 렌더링할 때마다 성능 기록을 남기고 지우지 않습니다. 이 기록이 2.6GB 렌더러에서 180만 건까지 쌓였던 문제를, 주기적으로 버퍼를 정리하도록 해서 해결했습니다.
+- 최근에 숨긴 터미널은 빠르게 전환할 수 있도록 WebGL 컨텍스트를 최대 6개까지 유지하고, 가장 오래전에 숨긴 것부터 해제합니다.
+- 저장된 터미널 스크롤백은 렌더러를 막지 않도록, 터미널이 화면에 붙기 전에 비동기로 읽습니다.
+- 로컬 worktree 검색은 제한된 슬롯에서 실행하고, 사용자가 기다리고 있는 검색을 먼저 처리합니다.
 
-## Install and run
+## 설치와 실행
 
-You need Node.js 24 and pnpm 10.
+Node.js 24와 pnpm 10이 필요합니다.
 
 ```bash
 pnpm install
-pnpm run build:cli   # builds the CLI used in the steps below
-pnpm dev             # starts the development app
+pnpm run build:cli   # 아래 단계에서 쓰는 CLI를 빌드합니다
+pnpm dev             # 개발용 앱을 실행합니다
 ```
 
-`build:cli` also tries to link `orca-dev` into `/usr/local/bin` on macOS and Linux. If it cannot, it prints the command to run yourself.
+`build:cli`는 macOS와 Linux에서 `orca-dev`를 `/usr/local/bin`에 연결하려고 시도합니다. 연결하지 못하면 직접 실행할 명령을 출력합니다.
 
-For daily use, run the production bundle instead. It uses the same profile as `pnpm dev`, so run only one of them at a time.
+평소에 쓸 때는 대신 프로덕션 번들을 실행합니다. `pnpm dev`와 같은 프로필을 쓰므로, 둘 중 하나만 실행하세요.
 
 ```bash
-pnpm work:start      # build if needed, then start
-pnpm work:prebuild   # build the next version while the app is running
-pnpm work:stop       # end the agents left running after the app has stopped
+pnpm work:start      # 필요하면 빌드한 뒤 실행합니다
+pnpm work:prebuild   # 앱이 실행 중인 동안 다음 버전을 빌드합니다
+pnpm work:stop       # 앱을 끈 뒤에도 남아 있는 에이전트를 종료합니다
 ```
 
-Agent World is off by default. Turn on Agent Dashboard in the experimental settings, then open **Agent World** from the sidebar.
+Agent World는 기본적으로 꺼져 있습니다. 실험 기능 설정에서 Agent Dashboard를 켠 뒤, 사이드바에서 **Agent World**를 여세요.
 
-### Try the intake with sample data
+### 샘플 데이터로 요청 수집 써 보기
 
-[`tools/sample-portal-connector.mjs`](tools/sample-portal-connector.mjs) is a standalone connector with fictional data. It uses no network and saves no state. These steps are for macOS and Linux.
+[`tools/sample-portal-connector.mjs`](tools/sample-portal-connector.mjs)는 가상 데이터로 동작하는 독립 실행형 커넥터입니다. 네트워크를 쓰지 않고 상태도 저장하지 않습니다. 아래 단계는 macOS와 Linux 기준입니다.
 
-Orca runs sends through a file named `portal-connector-send` next to the connector, so link the sample under both names. From the repository root:
+Orca는 커넥터 옆에 있는 `portal-connector-send` 파일로 발송을 처리하므로, 샘플을 두 이름으로 연결합니다. 저장소 루트에서 실행하세요.
 
 ```bash
 node tools/sample-portal-connector.mjs --help
@@ -73,7 +73,7 @@ ln -s "$PWD/tools/sample-portal-connector.mjs" ~/orca-sample/portal-connector
 ln -s "$PWD/tools/sample-portal-connector.mjs" ~/orca-sample/portal-connector-send
 ```
 
-With the app running, open a terminal inside it and run the following. In a terminal outside the app, use `orca-dev` instead of `orca`.
+앱이 실행 중인 상태에서 앱 안의 터미널을 열고 아래 명령을 실행하세요. 앱 밖의 터미널에서는 `orca` 대신 `orca-dev`를 씁니다.
 
 ```bash
 orca intake config --connector-path ~/orca-sample/portal-connector --base-folder ~/orca-sample/works
@@ -82,16 +82,16 @@ orca intake list
 orca intake accept --id "<candidateId>"
 ```
 
-The base folder is where accepted Works get their document folders. Sends through the sample connector are simulated and reach nobody.
+기본 폴더는 등록된 Work의 문서 폴더가 만들어지는 곳입니다. 샘플 커넥터로 보내는 메시지는 흉내만 낼 뿐 실제로 아무에게도 가지 않습니다.
 
-## Project history
+## 프로젝트 이력
 
-This repository is a cleaned snapshot of a private fork that the author has used for daily work since August 2026. Between August and December 2026 the fork grew by about 340 commits (excluding merges) across about 90 merged pull requests, with a large share of the added code in tests. Company-specific connectors, names and data were replaced with fictional samples before publishing, so the history here starts fresh.
+이 저장소는 작성자가 2026년 8월부터 실제 업무에 사용해 온 비공개 포크를 정리한 스냅샷입니다. 2026년 8월부터 12월까지 그 포크에는 병합 커밋을 제외하고 약 340개의 커밋이 쌓였고, 약 90개의 PR이 병합되었으며, 추가된 코드의 상당 부분이 테스트입니다. 공개하기 전에 회사 전용 커넥터, 이름, 데이터를 가상의 샘플로 바꾸었기 때문에, 이 저장소의 이력은 새로 시작합니다.
 
-## How AI coding tools were used
+## AI 코딩 도구 활용 방식
 
-The author set the direction, split the work into pull-request-sized tasks, and made the design decisions, such as how message delivery is confirmed and when not to retry. AI coding agents such as Claude Code wrote and tested much of the implementation, often running in parallel inside this app itself, and every change was reviewed and merged by the author.
+작성자가 방향을 정하고, 작업을 PR 단위로 나누고, 메시지 전달을 어떻게 확인할지와 언제 재시도하지 않을지 같은 설계 결정을 내렸습니다. 구현과 테스트의 상당 부분은 Claude Code 같은 AI 코딩 에이전트가 맡았고, 이들은 대부분 이 앱 안에서 병렬로 실행되었습니다. 모든 변경은 작성자가 검토하고 병합했습니다.
 
-## License
+## 라이선스
 
-MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+MIT 라이선스입니다. [LICENSE](LICENSE)와 [NOTICE](NOTICE)를 참고하세요.
